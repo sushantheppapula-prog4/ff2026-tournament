@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registered Players</title>
+</head>
+
+<body>
+
+<h1>Players List</h1>
+
+<table border="1" id="table">
+
+<tr>
+<th>Name</th>
+<th>UID</th>
+<th>Team</th>
+<th>Phone</th>
+<th>Email</th>
+</tr>
+
+</table>
+
+<script>
+
+let players = JSON.parse(localStorage.getItem("players")) || [];
+
+let table = document.getElementById("table");
+
+players.forEach(player => {
+
+let row = table.insertRow();
+
+row.insertCell(0).innerText = player.name;
+row.insertCell(1).innerText = player.uid;
+row.insertCell(2).innerText = player.team;
+row.insertCell(3).innerText = player.phone;
+row.insertCell(4).innerText = player.email;
+
+});
+
+</script>
+
+</body>
+</html>
